@@ -140,3 +140,17 @@ correlation is preserved.
 `auc_table.py` and `table_s8_models.py` and the Monte Carlo test in `table_s2_biothree.py` (seed 20260726), the Monte Carlo contingency-table tests in
 `xtab.py` (seed 0) and `pcoa_test.py` (seed 0), and point jitter in `fig4.py`
 (seed 7). All other results are deterministic.
+
+## Analyses added in revision
+
+These scripts were added in response to peer review. They run after
+`build_data.py`, `nd_decompose.py`, `cst2.py` and `supp_fig_sil.py`.
+
+| Script | Output |
+| --- | --- |
+| `cluster_stability.py` | Cluster-wise bootstrap stability of the community types (Hennig 2007): infants are resampled with replacement (1,000 replicates), the partition is recomputed, and each original type is matched to the most similar bootstrap cluster by Jaccard similarity (Supplementary Table S11). `python cluster_stability.py 2 3 4 5 6 7 8 9 10 11 12` gives the results by number of clusters; `--reselect` repeats feature selection within each replicate. |
+| `persistence_check.py` | Self-retention between consecutive time points under alternative definitions: two-cluster solution, pooled Bifidobacterium-dominant types, and genus-dominance thresholds of 10 to 50 per cent (Supplementary Table S12). |
+| `platform_c2.py` | Distribution and self-retention of type C2 by sequencing instrument. |
+| `revision_tables.py` | Community types by sequencing batch and instrument (Supplementary Table S10); comparison of types between units with Benjamini-Hochberg adjustment; median relative abundance at the first time point by unit; infant-level bootstrap confidence interval for self-retention of C2 (10,000 resamples). |
+
+Random number use in these scripts is limited to the bootstraps (seed 20260726).
